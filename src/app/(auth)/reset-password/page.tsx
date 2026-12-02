@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { AuthFallback } from "@/features/auth/components/LoginPage";
-import { ResetPasswordForm } from "@/features/auth/components/PasswordForms";
+import { AuthFallback } from "@/modules/auth/components/LoginPage";
+import { ResetPasswordForm } from "@/modules/auth/components/PasswordForms";
 
 export const metadata = { title: "Choose a new password – DocDuniya" };
 

@@ -1,59 +1,56 @@
 # docduniya-frontend
 
-Next.js 16 frontend for the DocDuniya backend (`../docduniya-backend`): a public doctor
-directory with live booking, and signed-in areas for patients, doctors and platform admins.
+Next.js 16 + Redux Toolkit frontend for the DocDuniya backend (`../docduniya-backend`):
+sign-in and registration, plus the admin, doctor and patient workspaces.
 
 ## Run it with the backend
 
-Both apps default to port 3000, so move the API:
-
 ```bash
 # docduniya-backend/.env
-PORT=4000
+PORT=5000
 FRONTEND_URL=http://localhost:3000   # used in password-reset and email links
 
 # docduniya-frontend/.env.local  (see .env.example)
-API_URL=http://localhost:4000/api/v1
+API_URL=http://localhost:5000/api
 ```
 
 ```bash
-cd ../docduniya-backend && npm run dev     # plus `npm run worker` for payments, emails, scans
-cd ../docduniya-frontend && npm run dev    # http://localhost:3000
+cd ../docduniya-backend && npm run admin:create   # first super-admin, once
+cd ../docduniya-backend && npm run dev
+cd ../docduniya-frontend && npm install && npm run dev   # http://localhost:3000
 ```
 
-## How the integration works
+Sign-up needs working SMTP (email codes). Certificate and report uploads need Amazon S3.
 
-- **Only the Next.js server calls the API** (server components, server actions, `src/proxy.ts`).
-  The browser never holds backend tokens and needs no CORS. Every call goes through
-  `src/lib/api/server.ts`, which adds the bearer token, a fresh `Idempotency-Key` for each
-  mutation, the visitor's IP and user agent, and turns errors into `ApiError`.
-- **Sessions:** sign-in stores the backend access token (`dd_at`, ~13 min) and rotating refresh
-  token (`dd_rt`, 7 days) as httpOnly cookies on the frontend's domain. The proxy refreshes
-  them before pages render. Concurrent refreshes are shared, because the backend revokes a
-  session when a rotated refresh token is replayed. A rejected session goes to `/session-expired`.
-- **Roles:** backend accounts are role-neutral. "Patient" means the account owns a patient
-  profile (`/me/patients`), "doctor" a doctor profile (`/doctors/me`), "admin" any platform
-  permission (`/auth/me`). Sign-up creates the account, verifies the email code, signs in and
-  creates the profile in one flow; accounts without a profile go to `/onboarding/*`.
-- **Public data** (directory, specialities, reviews) is cached for a few minutes with
-  `use cache`. Booking always re-reads live availability and the backend re-checks every hold.
+## Where the code lives
 
-## What each area uses
+```
+src/app       routes only; each page picks a module screen
+src/modules   one folder per feature (see src/modules/README.md)
+src/shared    UI, base API, backend proxy, session cookies
+src/store     Redux Toolkit store
+```
 
-| Area | Backend endpoints |
-| --- | --- |
-| Directory and profile | `/discovery/doctors`, `/specialties`, `/doctors/:id/reviews`, `/offerings/:id/availability` |
-| Booking and payment | `/appointments/holds`, `…/confirm`, `…/cancel`, `/appointments/:id/payment-intents`, `/payment-intents/:id/verify` (Razorpay Checkout) |
-| Patient | `/me/appointments`, `/patients/:id/clinical-records`, `…/diagnostic-reports`, `…/documents`, `/documents/upload-intents`, `/patients/:id/profile`, `/support-tickets`, `/reviews` |
-| Doctor | `/doctors/me`, `/practitioners/me/{qualifications,registrations}`, `/doctors/me/verification-requests`, `/doctors/me/publication`, `/doctors/me/affiliations`, `/me/memberships`, `/organizations/:id/appointments` (+ check-in/start/complete), `/doctors/me/time-blocks` |
-| Admin | `/platform/doctor-verifications`, `/platform/provider-verifications`, `/platform/reviews`, `/platform/support-tickets`, `/users`, `/platform/operations/health`, `/platform/outbox/*` |
-| Everyone | `/auth/*` (login, MFA, OTP, password reset, sessions), `/me/notifications` |
+## How it talks to the backend
 
-## Deployment notes
+- Screens use RTK Query (`modules/<name>/api.ts`). The browser calls `/api/backend/*`, and
+  `shared/api/proxy.ts` forwards it with the access token from an httpOnly cookie.
+- Sign-in, sign-up and sign-out are server actions, so tokens never reach the browser.
+- `src/proxy.ts` refreshes expired tokens.
 
-- Document uploads `PUT` directly to the presigned URL of `PRIVATE_DOCUMENTS_BUCKET`, so that
-  bucket's CORS must allow `PUT` from the frontend origin. Without a ClamAV scanner, uploads stay
-  in "Security scan" (backend behaviour).
-- Online payment needs an active Razorpay merchant account for the clinic and the backend worker.
-- The home page lead form and the contact form are not connected to the backend: it has no
-  public endpoint for them.
+## Verification, organizations and booking
+
+1. A doctor uploads a registration certificate and submits; an admin verifies.
+2. A doctor registers an organization, uploads its certificate and submits; an admin verifies.
+3. A verified doctor sends a join request, or a verified organization invites them. They
+   become a member when both sides accept.
+4. The organization creator adds the doctor's schedule.
+5. A patient searches, picks a slot and books. The front desk or doctor checks them in, and
+   the doctor consults and writes the visit record.
+
+## Not connected yet
+
+The public website's doctor directory, doctor pages and booking, the home page lead form and
+the contact form do not use this backend: it has no endpoints for signed-out visitors.
+Patients search and book after signing in (`/patient/find`). The admin "book for a patient"
+action has no screen yet.

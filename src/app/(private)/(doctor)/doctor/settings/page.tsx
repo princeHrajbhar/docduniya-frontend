@@ -1,7 +1,7 @@
-import { AccountSecurity } from "@/features/account/AccountSecurity";
+import { SecurityScreen } from "@/modules/account/screens/SecurityScreen";
 
 export const metadata = { title: "Security – DocDuniya" };
 
-export default function DoctorSettingsPage() {
-  return <AccountSecurity role="doctor" />;
+export default function SecurityPage() {
+  return <SecurityScreen />;
 }

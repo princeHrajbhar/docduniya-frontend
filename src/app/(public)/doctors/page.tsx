@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { PageHero } from "@/components/ui/PageHero";
-import { ButtonLink, EmptyState, LoadError, Skeleton, cx } from "@/components/ui/primitives";
-import { StethoscopeIcon } from "@/components/ui/icons";
-import { DoctorDirectory } from "@/features/doctor/components/DoctorDirectory";
-import { groupListings } from "@/features/doctor/listing";
-import { friendlyMessage } from "@/lib/api/errors";
-import { discoverDoctors, getSpecialties } from "@/services/catalog";
+import { PageHero } from "@/shared/components/ui/PageHero";
+import { ButtonLink, EmptyState, LoadError, Skeleton, cx } from "@/shared/components/ui/primitives";
+import { StethoscopeIcon } from "@/shared/components/ui/icons";
+import { DoctorDirectory } from "@/modules/public/directory/components/DoctorDirectory";
+import { groupListings } from "@/modules/public/directory/listing";
+import { friendlyMessage } from "@/shared/lib/api/errors";
+import { discoverDoctors, getSpecialties } from "@/modules/public/services/catalog";
 
 export const metadata = {
   title: "Find doctors – DocDuniya",

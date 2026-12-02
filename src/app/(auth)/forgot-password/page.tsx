@@ -1,4 +1,4 @@
-import { ForgotPasswordForm } from "@/features/auth/components/PasswordForms";
+import { ForgotPasswordForm } from "@/modules/auth/components/PasswordForms";
 
 export const metadata = { title: "Reset password – DocDuniya" };
 

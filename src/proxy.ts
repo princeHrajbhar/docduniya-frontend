@@ -11,7 +11,7 @@ import {
   homeFor,
   refreshTokens,
   type TokenPair,
-} from "@/lib/session-core";
+} from "@/shared/lib/session-core";
 
 /**
  * Runs before every page and server action:

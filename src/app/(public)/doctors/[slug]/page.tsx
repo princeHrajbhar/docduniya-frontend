@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BuildingIcon, GraduationIcon, LanguagesIcon, MapPinIcon, ShieldCheckIcon, StarIcon } from "@/components/ui/icons";
-import { Avatar, Badge, Card, Skeleton } from "@/components/ui/primitives";
-import { BookingWidget, type BookableOffering } from "@/features/booking/BookingWidget";
-import { cityOf, groupListings } from "@/features/doctor/listing";
-import { dateLabel, doctorHref, doctorIdFromParam, modeLabel, money } from "@/lib/format";
-import { getSession } from "@/lib/session";
-import { discoverDoctors, getDoctorReviews } from "@/services/catalog";
+import { BuildingIcon, GraduationIcon, LanguagesIcon, MapPinIcon, ShieldCheckIcon, StarIcon } from "@/shared/components/ui/icons";
+import { Avatar, Badge, Card, Skeleton } from "@/shared/components/ui/primitives";
+import { BookingWidget, type BookableOffering } from "@/modules/public/booking/BookingWidget";
+import { cityOf, groupListings } from "@/modules/public/directory/listing";
+import { dateLabel, doctorHref, doctorIdFromParam, modeLabel, money } from "@/shared/lib/format";
+import { getSession } from "@/shared/lib/session";
+import { discoverDoctors, getDoctorReviews } from "@/modules/public/services/catalog";
 
 async function loadDoctor(param: string) {
   const doctorId = doctorIdFromParam(param);

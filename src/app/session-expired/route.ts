@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ACCESS_COOKIE, REFRESH_COOKIE, SESSION_COOKIE, decodeSession } from "@/lib/session-core";
+import { ACCESS_COOKIE, REFRESH_COOKIE, SESSION_COOKIE, decodeSession } from "@/shared/lib/session-core";
 
 /**
  * Reached when the backend rejects a session (revoked elsewhere, password changed, account

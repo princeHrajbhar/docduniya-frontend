@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { PageHero } from "@/components/ui/PageHero";
-import { stats } from "@/features/home/data";
+import { PageHero } from "@/shared/components/ui/PageHero";
+import { stats } from "@/modules/public/home/data";
 
 export const metadata = {
   title: "About Us – DocDuniya",

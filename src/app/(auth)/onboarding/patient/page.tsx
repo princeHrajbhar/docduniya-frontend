@@ -1,19 +1,26 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { OnboardingForm } from "@/features/auth/components/OnboardingForm";
-import { AuthFallback } from "@/features/auth/components/LoginPage";
+import { AuthFallback } from "@/modules/auth/components/LoginPage";
+import { PatientOnboardingScreen } from "@/modules/patients/screens/PatientOnboardingScreen";
+import { requireSession } from "@/shared/lib/session";
+import { StoreProvider } from "@/store/StoreProvider";
 
+export const metadata = { title: "Complete your registration – DocDuniya" };
 
-export const metadata = { title: "Complete your profile – DocDuniya" };
-
-export default function PatientOnboardingPage({ searchParams }: PageProps<"/onboarding/patient">) {
+export default function PatientOnboardingPage() {
   return (
     <Suspense fallback={<AuthFallback />}>
-      <Onboarding searchParams={searchParams} />
+      <Onboarding  />
     </Suspense>
   );
 }
 
-async function Onboarding({ searchParams }: { searchParams: PageProps<"/onboarding/patient">["searchParams"] }) {
-  const { retry } = await searchParams;
-  return <OnboardingForm kind="patient" retry={Boolean(retry)} />;
+async function Onboarding() {
+  const session = await requireSession("patient");
+  if (session.patientId) redirect("/patient/profile");
+  return (
+    <StoreProvider session={session}>
+      <PatientOnboardingScreen email={session.email} />
+    </StoreProvider>
+  );
 }

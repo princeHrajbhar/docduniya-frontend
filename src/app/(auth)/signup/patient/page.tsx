@@ -1,7 +1,7 @@
-import { SignupWizard } from "@/features/auth/components/SignupWizard";
+import { SignupForm } from "@/modules/auth/components/SignupForm";
 
-export const metadata = { title: "Create a patient account – DocDuniya" };
+export const metadata = { title: "Patient registration – DocDuniya" };
 
 export default function PatientSignupPage() {
-  return <SignupWizard kind="patient" />;
+  return <SignupForm kind="patient" />;
 }

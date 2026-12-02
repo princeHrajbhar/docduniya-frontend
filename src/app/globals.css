@@ -83,3 +83,99 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* --------------------------------------------------------------------------
+   Signed-in workspace and sign-in screens (same design system as the
+   QuantumFinix dashboard, in DocDuniya's medical green and brick red).
+   Scoped to .dd-theme so public pages are unaffected.
+   -------------------------------------------------------------------------- */
+.dd-theme {
+  --dd-bg: #f3f7f5;
+  --dd-surface: #ffffff;
+  --dd-surface-muted: #edf4f0;
+  --dd-border: #d6e3dc;
+  --dd-text: #10211a;
+  --dd-text-secondary: #31483d;
+  --dd-text-muted: #5f7469;
+  --dd-primary: var(--color-brand-600);
+  --dd-primary-hover: var(--color-brand-700);
+  --dd-primary-text: var(--color-brand-600);
+  --dd-on-primary: #ffffff;
+  --dd-success-soft: #ecfdf5;
+  --dd-success-text: #047857;
+  --dd-warning-soft: #fffbeb;
+  --dd-warning-text: #b45309;
+  --dd-danger-soft: var(--color-accent-50);
+  --dd-danger-text: var(--color-accent-700);
+  --dd-shadow: 0 1px 2px rgba(16, 33, 26, 0.05), 0 8px 24px rgba(16, 33, 26, 0.04);
+  color-scheme: light;
+  background: var(--dd-bg);
+  color: var(--dd-text);
+}
+
+.dd-theme[data-theme="dark"] {
+  --dd-bg: #08110d;
+  --dd-surface: #0f1b15;
+  --dd-surface-muted: #16251d;
+  --dd-border: #274034;
+  --dd-text: #f2f8f5;
+  --dd-text-secondary: #cbded4;
+  --dd-text-muted: #8fa99c;
+  --dd-primary: var(--color-brand-300);
+  --dd-primary-hover: var(--color-brand-200);
+  --dd-primary-text: var(--color-brand-300);
+  --dd-on-primary: var(--color-brand-950);
+  --dd-success-soft: rgba(16, 185, 129, 0.13);
+  --dd-success-text: #6ee7b7;
+  --dd-warning-soft: rgba(245, 158, 11, 0.13);
+  --dd-warning-text: #fcd34d;
+  --dd-danger-soft: rgba(219, 128, 128, 0.14);
+  --dd-danger-text: var(--color-accent-300);
+  --dd-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 30px rgba(0, 0, 0, 0.18);
+  color-scheme: dark;
+}
+
+@layer components {
+  .dd-surface { background: var(--dd-surface); border-color: var(--dd-border); }
+  .dd-surface-muted { background: var(--dd-surface-muted); border-color: var(--dd-border); }
+  .dd-text { color: var(--dd-text); }
+  .dd-text-secondary { color: var(--dd-text-secondary); }
+  .dd-muted { color: var(--dd-text-muted); }
+  .dd-accent { color: var(--dd-primary-text); }
+  .dd-border { border-color: var(--dd-border); }
+  .dd-shadow { box-shadow: var(--dd-shadow); }
+
+  .dd-input { border: 1px solid var(--dd-border); background: var(--dd-surface); color: var(--dd-text); outline: none; }
+  .dd-input::placeholder { color: var(--dd-text-muted); opacity: 0.8; }
+  .dd-input:focus { border-color: var(--dd-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dd-primary) 18%, transparent); }
+
+  .dd-button { border: 1px solid transparent; background: var(--dd-primary); color: var(--dd-on-primary); }
+  .dd-button:hover { background: var(--dd-primary-hover); }
+  .dd-button-secondary { border: 1px solid var(--dd-border); background: var(--dd-surface); color: var(--dd-text-secondary); }
+  .dd-button-secondary:hover { background: var(--dd-surface-muted); color: var(--dd-text); }
+  .dd-button-danger { border: 1px solid color-mix(in srgb, var(--dd-danger-text) 28%, var(--dd-border)); background: var(--dd-danger-soft); color: var(--dd-danger-text); }
+
+  .dd-notice-success { border-color: color-mix(in srgb, var(--dd-success-text) 28%, var(--dd-border)); background: var(--dd-success-soft); color: var(--dd-success-text); }
+  .dd-notice-danger { border-color: color-mix(in srgb, var(--dd-danger-text) 28%, var(--dd-border)); background: var(--dd-danger-soft); color: var(--dd-danger-text); }
+  .dd-notice-warning { border-color: color-mix(in srgb, var(--dd-warning-text) 28%, var(--dd-border)); background: var(--dd-warning-soft); color: var(--dd-warning-text); }
+
+  .dd-label-success { color: var(--dd-success-text); }
+  .dd-label-warning { color: var(--dd-warning-text); }
+  .dd-label-danger { color: var(--dd-danger-text); }
+  .dd-label-neutral { color: var(--dd-text-muted); }
+}
+
+.dd-theme :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--dd-primary) 40%, transparent);
+  outline-offset: 2px;
+}
+.dd-theme option { background: var(--dd-surface); color: var(--dd-text); }
+
+/* Light-styled shared components (password forms, role chooser) on the dark sign-in screens. */
+.dd-auth :is(.bg-white) { background-color: transparent; }
+.dd-auth :is(.text-slate-900, .text-slate-800, .text-slate-700) { color: var(--dd-text); }
+.dd-auth :is(.text-slate-600, .text-slate-500, .text-slate-400) { color: var(--dd-text-muted); }
+.dd-auth :is(.text-brand-700) { color: var(--dd-primary-text); }
+.dd-auth :is(.border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-300) { border-color: var(--dd-border); }
+.dd-auth input:not([type="checkbox"]):not([type="radio"]),
+.dd-auth :is(select, textarea) { border-color: var(--dd-border); background-color: var(--dd-surface); color: var(--dd-text); }

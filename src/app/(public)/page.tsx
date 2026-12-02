@@ -1,4 +1,4 @@
-import { HomePage } from "@/features/home/components/HomePage";
+import { HomePage } from "@/modules/public/home/components/HomePage";
 
 export default function Home() {
   return <HomePage />;

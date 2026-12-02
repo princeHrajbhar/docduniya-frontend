@@ -1,6 +1,6 @@
-import { PageHero } from "@/components/ui/PageHero";
-import { contactDetails } from "@/constants/site";
-import { ContactForm } from "@/features/contact/components/ContactForm";
+import { PageHero } from "@/shared/components/ui/PageHero";
+import { contactDetails } from "@/shared/constants/site";
+import { ContactForm } from "@/modules/public/contact/components/ContactForm";
 
 export const metadata = {
   title: "Contact Us – DocDuniya",

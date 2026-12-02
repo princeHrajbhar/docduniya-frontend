@@ -1,4 +1,4 @@
-import { RoleChooser } from "@/features/auth/components/RoleChooser";
+import { RoleChooser } from "@/modules/auth/components/RoleChooser";
 
 export const metadata = { title: "Create an account – DocDuniya" };
 

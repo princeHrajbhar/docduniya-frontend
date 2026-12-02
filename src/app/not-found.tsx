@@ -1,5 +1,5 @@
-import { SearchIcon } from "@/components/ui/icons";
-import { ButtonLink } from "@/components/ui/primitives";
+import { SearchIcon } from "@/shared/components/ui/icons";
+import { ButtonLink } from "@/shared/components/ui/primitives";
 
 export const metadata = { title: "Page not found – DocDuniya" };
 

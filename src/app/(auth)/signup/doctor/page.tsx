@@ -1,10 +1,7 @@
-import { SignupWizard } from "@/features/auth/components/SignupWizard";
-import { getSpecialties } from "@/services/catalog";
+import { SignupForm } from "@/modules/auth/components/SignupForm";
 
-export const metadata = { title: "Join as a doctor – DocDuniya" };
+export const metadata = { title: "Doctor registration – DocDuniya" };
 
-export default async function DoctorSignupPage() {
-  // Cached on the server, so this page still prerenders.
-  const specialties = await getSpecialties();
-  return <SignupWizard kind="doctor" specialties={specialties} />;
+export default function DoctorSignupPage() {
+  return <SignupForm kind="doctor" />;
 }

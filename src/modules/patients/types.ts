@@ -1,0 +1,31 @@
+import type { Address, Completion, StoredFile } from "@/shared/types/common";
+
+export type PatientProfile = {
+  id: string;
+  patientCode?: string;
+  fullName: string;
+  salutation?: string;
+  firstName: string;
+  middleName?: string;
+  lastName?: string;
+  gender: string;
+  dateOfBirth: string;
+  age: number | null;
+  bmi: number | null;
+  phone: string;
+  alternatePhone?: string;
+  email?: string;
+  address?: Address;
+  bloodGroup?: string;
+  maritalStatus?: string;
+  occupation?: string;
+  preferredLanguage?: string;
+  heightCm?: number;
+  weightKg?: number;
+  allergies?: Array<{ allergen: string; type: string; severity: string }>;
+  emergencyContacts?: Array<{ name: string; relationship: string; phone: string }>;
+  status?: string;
+  profilePhoto: StoredFile | null;
+  profileCompletion: Completion;
+  createdAt: string;
+};

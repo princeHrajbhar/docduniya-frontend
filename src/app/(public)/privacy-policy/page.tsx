@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { PageHero } from "@/components/ui/PageHero";
-import { contactDetails } from "@/constants/site";
+import { PageHero } from "@/shared/components/ui/PageHero";
+import { contactDetails } from "@/shared/constants/site";
 
 export const metadata = {
   title: "Privacy Policy – DocDuniya",
