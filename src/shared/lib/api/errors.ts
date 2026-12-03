@@ -54,6 +54,12 @@ export function friendlyMessage(error: unknown, fallback = "Something went wrong
         ? "We can't reach DocDuniya right now. Please try again in a moment."
         : `Can't reach the backend at ${process.env.API_URL ?? "http://localhost:5000/api (default)"}. Is it running, and does API_URL in .env.local point to it?`;
     }
+    // The backend's catch-all: whatever answered doesn't have this endpoint at all.
+    if (error.status === 404 && error.message === "Route not found") {
+      return process.env.NODE_ENV === "production"
+        ? "This isn't available right now. Please try again later."
+        : `The server at ${process.env.API_URL ?? "http://localhost:5000/api (default)"} doesn't have this route. Another or older backend is probably running there: stop it and run "npm run dev" in docduniya-backend.`;
+    }
     // Only the generic rate limiter gets generic wording; lockouts, cooldowns and booking limits say why.
     if (error.status === 429) return error.code === "RATE_LIMIT_EXCEEDED" ? FRIENDLY.RATE_LIMITED : error.message;
     if (error.code === "IMAGE_OPTIMIZATION_FAILED") return "That image couldn't be read. Try a different JPG or PNG file.";
