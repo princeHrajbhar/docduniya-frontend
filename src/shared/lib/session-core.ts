@@ -49,8 +49,8 @@ export function decodeSession(value: string | undefined): Session | null {
   return null;
 }
 
-/** The administrator portal is separate from the patient and doctor sign-in. */
-export const ADMIN_LOGIN_PATH = "/administrator/login";
+/** Administrators have their own sign-in, separate from patients and doctors. */
+export const ADMIN_LOGIN_PATH = "/login/admin";
 
 /** Where each role signs in. */
 export function loginPathFor(role: Role) {

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { ADMIN_LOGIN_PATH, loginPathFor, safeNext } from "../src/shared/lib/session-core";
 
 test("administrators sign in through the separate portal; others keep their sign-in pages", () => {
-  assert.equal(ADMIN_LOGIN_PATH, "/administrator/login");
-  assert.equal(loginPathFor("admin"), "/administrator/login");
+  assert.equal(ADMIN_LOGIN_PATH, "/login/admin");
+  assert.equal(loginPathFor("admin"), "/login/admin");
   assert.equal(loginPathFor("patient"), "/login/patient");
   assert.equal(loginPathFor("doctor"), "/login/doctor");
 });
