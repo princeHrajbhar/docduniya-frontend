@@ -20,8 +20,8 @@ function passwordProblem(password: string) {
   return undefined;
 }
 
-function landing({ session, needsProfile, mustChangePassword }: SignInOutcome, next?: string) {
-  if (needsProfile) return `/onboarding/${session.role}`;
+/** Everyone goes straight to their dashboard; a missing profile is filled in from there. */
+function landing({ session, mustChangePassword }: SignInOutcome, next?: string) {
   if (mustChangePassword) return `/${session.role}/settings`;
   return safeNext(next, session.role);
 }
@@ -76,7 +76,7 @@ export async function logout() {
   redirect("/login");
 }
 
-// ── Sign up: account + email code, then the profile steps in /onboarding ────
+// ── Sign up: account + email code, then straight to the dashboard ──────────
 
 export type SignupKind = "patient" | "doctor";
 

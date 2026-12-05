@@ -1,6 +1,7 @@
 import { cx } from "@/shared/components/ui/primitives";
 
 export const DOCTOR_STEPS = ["Account", "Verify email", "Personal", "Professional", "Organization"];
+export const SIGNUP_STEPS = ["Account", "Verify email", "Dashboard"];
 export const PATIENT_STEPS = ["Account", "Verify email", "Health profile"];
 
 export function Steps({ steps, current }: { steps: string[]; current: number }) {

@@ -6,9 +6,10 @@ import { Notice, buttonBase, inputClass } from "@/shared/ui/ui";
 import { Spinner, cx } from "@/shared/components/ui/primitives";
 import { registerAccount, resendCode, verifyAccount, type SignupKind } from "@/modules/auth/actions";
 import { AuthHeading } from "./AuthHeading";
-import { DOCTOR_STEPS, PATIENT_STEPS, Steps } from "./Steps";
+import { GoogleButton } from "./LoginForm";
+import { SIGNUP_STEPS, Steps } from "./Steps";
 
-/** Steps 1 and 2 of registration. Profile details follow in /onboarding once signed in. */
+/** Registration: Google, or email and password confirmed by a code. Both end on the dashboard. */
 export function SignupForm({ kind }: { kind: SignupKind }) {
   const [account, setAccount] = useState<{ email: string; password: string } | null>(null);
   const [error, setError] = useState("");
@@ -36,7 +37,7 @@ export function SignupForm({ kind }: { kind: SignupKind }) {
     setInfo("");
     start(async () => {
       const result = await verifyAccount(kind, account!.email, account!.password, otp);
-      // On success the action redirects to the profile steps.
+      // On success the action redirects to the dashboard.
       if (result && !result.ok) setError(result.error);
     });
   }
@@ -51,16 +52,17 @@ export function SignupForm({ kind }: { kind: SignupKind }) {
 
   return (
     <div className="w-full max-w-lg">
-      <Steps steps={kind === "doctor" ? DOCTOR_STEPS : PATIENT_STEPS} current={account ? 1 : 0} />
+      <Steps steps={SIGNUP_STEPS} current={account ? 1 : 0} />
       <AuthHeading
         eyebrow={kind === "doctor" ? "Doctor registration" : "Patient registration"}
         title={account ? "Check your" : "Create your"}
         accent={account ? "email." : `${kind} account.`}
-        description={account ? `Enter the 6-digit code we sent to ${account.email}. It expires in 5 minutes.` : kind === "doctor" ? "Next you'll add your personal and professional details, then your organization." : "Next you'll add your health profile."}
+        description={account ? `Enter the 6-digit code we sent to ${account.email}. It expires in 5 minutes.` : "You'll go straight to your dashboard, where you can complete your profile."}
       />
       <div className="mt-8 space-y-4">
         {error && <Notice tone="danger">{error}</Notice>}
         {info && <Notice tone="success">{info}</Notice>}
+        {!account && <GoogleButton portal={kind} onError={setError} />}
         {!account ? (
           <form onSubmit={submitAccount} className="space-y-4">
             <input name="email" type="email" required autoComplete="email" placeholder="Email address" aria-label="Email address" className={field} />

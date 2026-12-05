@@ -27,7 +27,7 @@ export function DoctorOnboardingScreen({ email, hasProfile }: { email: string; h
 }
 
 /** Steps 3 and 4 share one form, so going back keeps what was typed. */
-function ProfileSteps({ email }: { email: string }) {
+export function ProfileSteps({ email, inWorkspace = false }: { email: string; inWorkspace?: boolean }) {
   const step = useAppSelector(selectDoctorStep);
   const dispatch = useAppDispatch();
   const [createDoctor] = useCreateMyDoctorMutation();
@@ -54,7 +54,7 @@ function ProfileSteps({ email }: { email: string }) {
     setError("");
     try {
       await createDoctor(newDoctorBody(form)).unwrap();
-      await completeOnboarding(ORGANIZATION_STEP);
+      await completeOnboarding(inWorkspace ? "/doctor/profile" : ORGANIZATION_STEP);
     } catch (failure) {
       setError(errorText(failure));
       setPending(false);
@@ -64,9 +64,9 @@ function ProfileSteps({ email }: { email: string }) {
   const heading = "dd-text mt-2 text-sm font-black tracking-wider uppercase";
   return (
     <div ref={top} className="w-full">
-      <Steps steps={DOCTOR_STEPS} current={step === "personal" ? 2 : 3} />
+      {!inWorkspace && <Steps steps={DOCTOR_STEPS} current={step === "personal" ? 2 : 3} />}
       <AuthHeading
-        eyebrow="Doctor registration"
+        eyebrow={inWorkspace ? "Your profile" : "Doctor registration"}
         title={step === "personal" ? "Your personal" : "Your professional"}
         accent="details."
         description={step === "personal" ? "Who you are and how patients and organizations can reach you." : "Your specialization, council registration and degree. An admin verifies these."}

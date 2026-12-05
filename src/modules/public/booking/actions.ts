@@ -30,7 +30,7 @@ export type BookingRequest = {
 export async function bookSlot(request: BookingRequest): Promise<ActionResult<undefined>> {
   const session = await getSession();
   if (!session || session.role !== "patient") return fail("Sign in with a patient account to book.");
-  if (!session.patientId) redirect("/onboarding/patient");
+  if (!session.patientId) redirect("/patient/profile");
 
   const hold = await run(() =>
     api<CommandResult>("/appointments/holds", {

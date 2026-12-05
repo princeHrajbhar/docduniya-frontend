@@ -15,7 +15,7 @@ type GoogleIdentity = {
   accounts: { id: { initialize(o: { client_id: string; callback: (r: { credential: string }) => void }): void; renderButton(el: HTMLElement, o: Record<string, unknown>): void } };
 };
 
-function GoogleButton({ next, portal, onError }: { next?: string; portal: Role; onError: (message: string) => void }) {
+export function GoogleButton({ next, portal, onError }: { next?: string; portal: Role; onError: (message: string) => void }) {
   const chosen = useRef(portal);
   useEffect(() => {
     chosen.current = portal;
@@ -33,13 +33,16 @@ function GoogleButton({ next, portal, onError }: { next?: string; portal: Role; 
         if (result.error) onError(result.error);
       }),
     });
-    google.accounts.id.renderButton(holder.current, { theme: "filled_black", size: "large", width: 360, text: "continue_with" });
+    // Google accepts widths of up to 400px; match the form on narrower screens.
+    const width = Math.min(400, holder.current.clientWidth || 360);
+    google.accounts.id.renderButton(holder.current, { theme: "outline", size: "large", shape: "pill", logo_alignment: "center", width, text: "continue_with" });
   }
 
   return (
     <>
       <Script src="https://accounts.google.com/gsi/client" onReady={render} />
-      <div ref={holder} className="flex min-h-11 justify-center" />
+      {/* A light color scheme stops the browser painting a white box behind Google's frame on dark pages. */}
+      <div ref={holder} className="flex min-h-11 w-full justify-center [color-scheme:light]" />
       <div className="dd-muted flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] uppercase">
         <span className="dd-border flex-1 border-t" /> or use email <span className="dd-border flex-1 border-t" />
       </div>

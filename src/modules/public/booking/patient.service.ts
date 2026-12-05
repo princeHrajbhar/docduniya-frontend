@@ -9,7 +9,7 @@ import { getOffering } from "@/modules/public/services/catalog";
 /** The signed-in patient and the profile they act for. */
 export async function patientContext() {
   const session = await requireSession("patient");
-  if (!session.patientId) redirect("/onboarding/patient");
+  if (!session.patientId) redirect("/patient/profile");
   return { session, patientId: session.patientId };
 }
 
