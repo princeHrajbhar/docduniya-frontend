@@ -1,56 +1,36 @@
-# docduniya-frontend
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Next.js 16 + Redux Toolkit frontend for the DocDuniya backend (`../docduniya-backend`):
-sign-in and registration, plus the admin, doctor and patient workspaces.
+## Getting Started
 
-## Run it with the backend
-
-```bash
-# docduniya-backend/.env
-PORT=5000
-FRONTEND_URL=http://localhost:3000   # used in password-reset and email links
-
-# docduniya-frontend/.env.local  (see .env.example)
-API_URL=http://localhost:5000/api
-```
+First, run the development server:
 
 ```bash
-cd ../docduniya-backend && npm run admin:create   # first super-admin, once
-cd ../docduniya-backend && npm run dev
-cd ../docduniya-frontend && npm install && npm run dev   # http://localhost:3000
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Sign-up needs working SMTP (email codes). Certificate and report uploads need Amazon S3.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Where the code lives
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-```
-src/app       routes only; each page picks a module screen
-src/modules   one folder per feature (see src/modules/README.md)
-src/shared    UI, base API, backend proxy, session cookies
-src/store     Redux Toolkit store
-```
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## How it talks to the backend
+## Learn More
 
-- Screens use RTK Query (`modules/<name>/api.ts`). The browser calls `/api/backend/*`, and
-  `shared/api/proxy.ts` forwards it with the access token from an httpOnly cookie.
-- Sign-in, sign-up and sign-out are server actions, so tokens never reach the browser.
-- `src/proxy.ts` refreshes expired tokens.
+To learn more about Next.js, take a look at the following resources:
 
-## Verification, organizations and booking
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-1. A doctor uploads a registration certificate and submits; an admin verifies.
-2. A doctor registers an organization, uploads its certificate and submits; an admin verifies.
-3. A verified doctor sends a join request, or a verified organization invites them. They
-   become a member when both sides accept.
-4. The organization creator adds the doctor's schedule.
-5. A patient searches, picks a slot and books. The front desk or doctor checks them in, and
-   the doctor consults and writes the visit record.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Not connected yet
+## Deploy on Vercel
 
-The public website's doctor directory, doctor pages and booking, the home page lead form and
-the contact form do not use this backend: it has no endpoints for signed-out visitors.
-Patients search and book after signing in (`/patient/find`). The admin "book for a patient"
-action has no screen yet.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

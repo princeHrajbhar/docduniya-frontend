@@ -1,5 +1,5 @@
-import { SiteFooter } from "@/shared/components/layout/SiteFooter";
-import { SiteHeader } from "@/shared/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/public/layout/SiteFooter";
+import { SiteHeader } from "@/components/public/layout/SiteHeader";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (

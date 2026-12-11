@@ -1,19 +1,20 @@
-import { Suspense } from "react";
-import { AuthFallback } from "@/modules/auth/components/LoginPage";
-import { ResetPasswordForm } from "@/modules/auth/components/PasswordForms";
+import type { Metadata } from "next";
+import { AuthLayout } from "@/modules/auth/components/AuthLayout";
+import { ResetPasswordForm } from "@/modules/auth/components/ResetPasswordForm";
 
-export const metadata = { title: "Choose a new password – DocDuniya" };
+export const metadata: Metadata = {
+  title: "Set a new password – DocDuniya",
+  // The URL carries a one-time token: never send it to other sites.
+  referrer: "no-referrer",
+};
 
-/** Opened from the backend's reset email: /reset-password?token=…&email=… */
-export default function ResetPasswordPage({ searchParams }: PageProps<"/reset-password">) {
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+
+export default async function ResetPasswordPage({ searchParams }: PageProps<"/reset-password">) {
+  const query = await searchParams;
   return (
-    <Suspense fallback={<AuthFallback />}>
-      <Reset searchParams={searchParams} />
-    </Suspense>
+    <AuthLayout title="Set a new password" subtitle="Choose a strong password you haven't used before.">
+      <ResetPasswordForm token={first(query.token)} email={first(query.email).trim().toLowerCase()} />
+    </AuthLayout>
   );
-}
-
-async function Reset({ searchParams }: { searchParams: PageProps<"/reset-password">["searchParams"] }) {
-  const { token, email } = await searchParams;
-  return <ResetPasswordForm token={typeof token === "string" ? token : undefined} email={typeof email === "string" ? email : undefined} />;
 }

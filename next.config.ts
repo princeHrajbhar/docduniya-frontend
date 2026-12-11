@@ -1,21 +1,54 @@
 import type { NextConfig } from "next";
 
+/**
+ * The browser only ever talks to this app's origin. `/api/backend/*` is proxied to
+ * health-backend, so its httpOnly auth cookies are first-party and never readable by JS.
+ */
+const backendApiUrl = (process.env.BACKEND_API_URL ?? "http://localhost:5001/api").replace(/\/$/, "");
+const isDev = process.env.NODE_ENV !== "production";
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Next.js needs inline scripts for hydration; eval only in development (React Refresh).
+  `script-src 'self' 'unsafe-inline' https://accounts.google.com${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com",
+  // Signed S3 URLs for files and profile photos.
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self' https://accounts.google.com${isDev ? " ws: wss:" : ""}`,
+  "frame-src https://accounts.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]),
+];
+
 const nextConfig: NextConfig = {
-  distDir: process.env.FRONTEND_BUILD_DIR || ".next",
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  async redirects() {
-    return [
-      { source: "/patient/dashboard", destination: "/patient/profile", permanent: false },
-      // The backend has no emailed-code admin sign-in yet, which /administrator/login relies on.
-      { source: "/administrator/login", destination: "/login/admin", permanent: false },
-    ];
+  poweredByHeader: false,
+  async rewrites() {
+    return [{ source: "/api/backend/:path*", destination: `${backendApiUrl}/:path*` }];
   },
-  experimental: {
-    // Certificates and photos are uploaded through server actions (backend limit: 10 MB).
-    serverActions: { bodySizeLimit: "11mb" },
-    proxyClientMaxBodySize: "11mb",
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Signed-in pages must never be cached by shared caches.
+      {
+        source: "/:portal(admin|doctor|patient|account)/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+    ];
   },
   turbopack: {
     rules: {
