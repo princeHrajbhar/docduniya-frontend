@@ -49,7 +49,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async rewrites() {
-    return [{ source: "/api/backend/:path*", destination: `${backendApiUrl}/:path*` }];
+    return [
+      { source: "/api/backend/:path*", destination: `${backendApiUrl}/:path*` },
+      // The backend's root "Server is up" route, pinged by BackendKeepAlive.
+      { source: "/api/keep-alive", destination: new URL("/", backendApiUrl).href },
+    ];
   },
   async headers() {
     return [

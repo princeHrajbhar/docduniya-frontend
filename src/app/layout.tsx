@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { BackendKeepAlive } from "@/core/keepAlive/BackendKeepAlive";
 import { StoreProvider } from "@/core/store/StoreProvider";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <StoreProvider>{children}</StoreProvider>
+        <BackendKeepAlive />
       </body>
     </html>
   );
