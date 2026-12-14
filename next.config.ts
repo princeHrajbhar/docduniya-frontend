@@ -4,8 +4,19 @@ import type { NextConfig } from "next";
  * The browser only ever talks to this app's origin. `/api/backend/*` is proxied to
  * health-backend, so its httpOnly auth cookies are first-party and never readable by JS.
  */
-const backendApiUrl = (process.env.BACKEND_API_URL ?? "http://localhost:5001/api").replace(/\/$/, "");
+const LOCAL_BACKEND = "http://localhost:5001/api";
+const LIVE_BACKEND = "https://docduniya-backend.onrender.com/api";
 const isDev = process.env.NODE_ENV !== "production";
+const backendApiUrl = resolveBackendApiUrl();
+
+/** BACKEND_API_URL wins; otherwise the local backend in development and the live one in production. */
+function resolveBackendApiUrl(): string {
+  const configured = process.env.BACKEND_API_URL?.trim().replace(/\/+$/, "");
+  // Vercel cannot reach localhost, so a development value copied into its settings is ignored.
+  const unreachable = Boolean(process.env.VERCEL) && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(configured ?? "");
+  if (configured && !unreachable) return configured;
+  return isDev ? LOCAL_BACKEND : LIVE_BACKEND;
+}
 
 const contentSecurityPolicy = [
   "default-src 'self'",
